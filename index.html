@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="易慧宇的个人学术主页 / Huiyu Yi's academic homepage" />
+  <title>易慧宇 · Huiyu Yi</title>
+  <style>
+    :root {
+      --bg: #f5f6f8;
+      --panel: #fff;
+      --text: #202124;
+      --muted: #68707c;
+      --line: #e4e7eb;
+      --link: #1268ad;
+      --accent: #eaf4ff;
+      --accent-strong: #216c9e;
+      --shadow: 0 12px 38px rgba(31, 41, 55, .06);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      line-height: 1.72;
+    }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .lang-en { display: none; }
+    body[data-language="en"] .lang-zh { display: none; }
+    body[data-language="en"] .lang-en { display: inline; }
+    .page {
+      width: min(1240px, calc(100% - 48px));
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 290px minmax(0, 1fr);
+      gap: 58px;
+      align-items: start;
+    }
+    .profile {
+      position: sticky;
+      top: 26px;
+      min-height: calc(100vh - 52px);
+      padding: 36px 18px 24px;
+      text-align: center;
+    }
+    .avatar {
+      width: 190px;
+      height: 190px;
+      margin: 0 auto 21px;
+      display: block;
+      object-fit: cover;
+      object-position: 55% 58%;
+      border-radius: 27px;
+      box-shadow: 0 12px 28px rgba(49, 95, 141, .18);
+    }
+    .profile h1 {
+      margin: 0;
+      font-size: 25px;
+      line-height: 1.25;
+      letter-spacing: -.035em;
+    }
+    .profile .role,
+    .profile .affiliation {
+      margin: 9px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .profile .affiliation { margin-top: 3px; }
+    .links {
+      display: grid;
+      gap: 8px;
+      margin-top: 23px;
+      font-size: 14px;
+    }
+    .links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+    .language-toggle {
+      display: inline-flex;
+      gap: 4px;
+      margin-top: 24px;
+      padding: 4px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--panel);
+    }
+    .language-toggle button {
+      border: 0;
+      border-radius: 999px;
+      padding: 5px 11px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font: inherit;
+      font-size: 12px;
+    }
+    .language-toggle button.active {
+      background: var(--accent);
+      color: var(--accent-strong);
+      font-weight: 700;
+    }
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 5px;
+      margin-top: 23px;
+      padding-top: 21px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+    }
+    .nav a {
+      padding: 3px 7px;
+      border-radius: 999px;
+      color: var(--muted);
+    }
+    .nav a:hover { background: var(--accent); color: var(--link); text-decoration: none; }
+    main { min-width: 0; padding: 43px 0 70px; }
+    .about-name {
+      margin: 0 0 18px;
+      font-size: clamp(26px, 4vw, 40px);
+      line-height: 1.18;
+      letter-spacing: -.05em;
+    }
+    section { margin-top: 42px; scroll-margin-top: 25px; }
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 18px;
+      font-size: 26px;
+      line-height: 1.2;
+      letter-spacing: -.04em;
+    }
+    .section-title::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: var(--line);
+    }
+    .section-title .icon { font-size: 21px; }
+    .content-card {
+      padding: 25px 30px;
+      border: 1px solid rgba(228, 231, 235, .9);
+      border-radius: 18px;
+      background: var(--panel);
+      box-shadow: var(--shadow);
+    }
+    .content-card p:first-child { margin-top: 0; }
+    .content-card p:last-child { margin-bottom: 0; }
+    .news, .publications { margin: 0; padding-left: 20px; }
+    .news li, .publications li { margin: 0 0 17px; padding-left: 5px; }
+    .news li:last-child, .publications li:last-child { margin-bottom: 0; }
+    .date { color: #30353b; font-weight: 800; }
+    .publication-title { display: block; margin-bottom: 3px; color: var(--text); font-weight: 700; }
+    .authors, .venue { color: var(--muted); }
+    .venue { font-style: italic; }
+    .paper-links { margin-left: 7px; white-space: nowrap; font-size: 13px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .chip {
+      padding: 5px 10px;
+      border: 1px solid #d9e5f2;
+      border-radius: 999px;
+      background: #f5f9fd;
+      color: #3c668c;
+      font-size: 12px;
+    }
+    .timeline { display: grid; gap: 18px; }
+    .timeline-item { padding-left: 18px; border-left: 2px solid #dcebf7; }
+    .timeline-item strong { display: block; }
+    .timeline-item small { color: var(--muted); }
+    .seeking {
+      border-color: #cce1f3;
+      background: linear-gradient(135deg, #fff, #f3f9ff);
+    }
+    .seeking strong { color: var(--accent-strong); }
+    .note {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    footer { margin-top: 46px; color: var(--muted); font-size: 12px; text-align: center; }
+    @media (max-width: 820px) {
+      .page { width: min(100% - 28px, 680px); display: block; }
+      .profile { position: static; min-height: 0; padding: 29px 0 0; }
+      .avatar { width: 145px; height: 145px; border-radius: 25px; }
+      .profile h1 { font-size: 23px; }
+      .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px 16px; }
+      .nav { margin-top: 17px; }
+      main { padding-top: 25px; }
+      .content-card { padding: 22px; }
+    }
+    @media (max-width: 480px) {
+      body { font-size: 14px; }
+      .page { width: min(100% - 20px, 680px); }
+      .section-title { font-size: 22px; }
+      .content-card { padding: 18px; }
+      .news, .publications { padding-left: 18px; }
+    }
+  </style>
+</head>
+<body data-language="en">
+  <div class="page">
+    <aside class="profile" aria-label="个人信息 / Profile">
+      <img class="avatar" src="assets/avatar.jpg" alt="易慧宇 / Huiyu Yi" />
+      <h1>易慧宇<br><span style="font-weight:500;color:#68707c">Huiyu Yi</span></h1>
+      <p class="role">
+        <span class="lang-zh">南京大学人工智能学院博士研究生</span>
+        <span class="lang-en">Ph.D. Student, School of AI</span>
+      </p>
+      <p class="affiliation">
+        <span class="lang-zh">南京大学 · <a href="https://ai.nju.edu.cn/rinc/index.html" target="_blank" rel="noreferrer">RINC 组</a> · 南京，中国</span>
+        <span class="lang-en">Nanjing University · <a href="https://ai.nju.edu.cn/rinc/index.html" target="_blank" rel="noreferrer">RINC Group</a> · Nanjing, China</span>
+      </p>
+      <nav class="links" aria-label="外部链接 / External links">
+        <a href="mailto:huiyuyi@smail.nju.edu.cn">✉️ Email</a>
+        <a href="https://github.com/yhyet" target="_blank" rel="noreferrer">💻 GitHub</a>
+        <a href="https://scholar.google.com/citations?user=PeDqi-cAAAAJ&hl=zh-CN" target="_blank" rel="noreferrer">🎓 Google Scholar</a>
+        <a href="https://ai.nju.edu.cn/rinc/student/yihuiyu/index.html" target="_blank" rel="noreferrer">🔗 Old Homepage</a>
+      </nav>
+      <div class="language-toggle" aria-label="语言切换 / Language switcher">
+        <button type="button" data-language-button="zh">中文</button>
+        <button type="button" data-language-button="en" class="active">English</button>
+      </div>
+      <nav class="nav" aria-label="页面导航 / Page navigation">
+        <a href="#about"><span class="lang-zh">关于我</span><span class="lang-en">About</span></a>
+        <a href="#research"><span class="lang-zh">研究兴趣</span><span class="lang-en">Research</span></a>
+        <a href="#publications"><span class="lang-zh">论文成果</span><span class="lang-en">Papers</span></a>
+        <a href="#experience"><span class="lang-zh">经历</span><span class="lang-en">Experience</span></a>
+        <a href="#seeking"><span class="lang-zh">正在寻找</span><span class="lang-en">Seeking</span></a>
+      </nav>
+    </aside>
+    <main>
+      <section id="about">
+        <h2 class="section-title"><span class="icon">👋</span><span class="lang-zh">关于我</span><span class="lang-en">About Me</span></h2>
+        <div class="content-card">
+          <h3 class="about-name">
+            <span class="lang-zh">你好，我是易慧宇。</span>
+            <span class="lang-en">Hello, I am Huiyu Yi.</span>
+          </h3>
+          <p>
+            <span class="lang-zh">我目前是南京大学人工智能学院博士研究生，也是 <a href="https://ai.nju.edu.cn/rinc/index.html" target="_blank" rel="noreferrer">RINC 组</a> 成员，导师为<a href="https://ai.nju.edu.cn/e9/5e/c18540a321886/page.htm" target="_blank" rel="noreferrer">申富饶教授</a>。我于 2025 年 6 月从南京大学人工智能学院获得人工智能学士学位，并于 2025 年 9 月开始攻读博士学位。</span>
+            <span class="lang-en">I am a Ph.D. student at the School of Artificial Intelligence, Nanjing University, and a member of the <a href="https://ai.nju.edu.cn/rinc/index.html" target="_blank" rel="noreferrer">RINC Group</a> under the supervision of <a href="https://ai.nju.edu.cn/e9/5e/c18540a321886/page.htm" target="_blank" rel="noreferrer">Prof. Furao Shen</a>. I received my B.Sc. degree in Artificial Intelligence from Nanjing University in June 2025 and started my Ph.D. in September 2025.</span>
+          </p>
+          <p>
+            <span class="lang-zh">我喜欢研究神经网络的持续演进，并致力于实现自进化的 Agent。</span>
+            <span class="lang-en">I enjoy studying the continual evolution of neural networks and working toward self-evolving agents.</span>
+          </p>
+        </div>
+      </section>
+      <section id="seeking">
+        <h2 class="section-title"><span class="icon">🌱</span><span class="lang-zh">正在寻找</span><span class="lang-en">Currently Seeking</span></h2>
+        <div class="content-card seeking">
+          <p><strong><span class="lang-zh">科研合作、实习与访问交流机会</span><span class="lang-en">Research collaborations, internships, and visiting opportunities</span></strong></p>
+          <p><span class="lang-zh">我正在寻找与持续学习、类增量学习、多模态大模型和自进化 Agent 相关的科研合作、实习或访问交流机会。如果你对这些方向感兴趣，欢迎通过邮件联系我。</span><span class="lang-en">I am currently looking for research collaborations, internships, or visiting opportunities related to continual learning, class-incremental learning, multimodal large language models, and self-evolving agents. If you are interested in these topics, please feel free to reach out by email.</span></p>
+          <p><a href="mailto:huiyuyi@smail.nju.edu.cn">huiyuyi@smail.nju.edu.cn</a></p>
+        </div>
+      </section>
+      <section id="research">
+        <h2 class="section-title"><span class="icon">🔬</span><span class="lang-zh">研究兴趣</span><span class="lang-en">Research Interests</span></h2>
+        <div class="content-card">
+          <p>
+            <span class="lang-zh">我的研究兴趣主要集中在多模态大模型持续学习，并进一步探索能够持续学习、反思和改进的自进化 Agent。</span>
+            <span class="lang-en">My research focuses on continual learning for multimodal large language models, with a growing interest in self-evolving agents that can continuously learn, reflect, and improve.</span>
+          </p>
+          <div class="chips">
+            <span class="chip">Multimodal LLM Continual Learning / 多模态大模型持续学习</span>
+            <span class="chip">Self-Evolving Agents / 自进化 Agent</span>
+            <span class="chip">Agentic Learning / Agent 学习</span>
+            <span class="chip">Class-Incremental Learning / 类增量学习</span>
+            <span class="chip">Few-Shot Learning / 少样本学习</span>
+            <span class="chip">Neural Collapse / 神经崩塌</span>
+          </div>
+        </div>
+      </section>
+      <section id="news">
+        <h2 class="section-title"><span class="icon">📰</span><span class="lang-zh">最新动态</span><span class="lang-en">News</span></h2>
+        <div class="content-card">
+          <ul class="news">
+            <li><span class="date">Jun. 2026:</span> <span class="lang-zh">独立第一作者论文被 ICML 2026 接收。</span><span class="lang-en">My first-author paper was accepted by ICML 2026.</span></li>
+            <li><span class="date">Oct. 2025:</span> <span class="lang-zh">论文 MQMK 发表于 ACM MM 2025。</span><span class="lang-en">Our MQMK paper was published at ACM MM 2025.</span></li>
+            <li><span class="date">Sep. 2025:</span> <span class="lang-zh">开始在南京大学人工智能学院攻读博士学位。</span><span class="lang-en">Started my Ph.D. at the School of Artificial Intelligence, Nanjing University.</span></li>
+            <li><span class="date">Jun. 2025:</span> <span class="lang-zh">获得南京大学人工智能学院人工智能学士学位。</span><span class="lang-en">Received my B.Sc. degree in Artificial Intelligence from Nanjing University.</span></li>
+          </ul>
+        </div>
+      </section>
+      <section id="publications">
+        <h2 class="section-title"><span class="icon">📚</span><span class="lang-zh">论文成果</span><span class="lang-en">Selected Publications</span></h2>
+        <div class="content-card">
+          <ol class="publications">
+            <li>
+              <span class="publication-title"><span class="lang-zh">Beyond Point-wise Neural Collapse：面向类增量学习的拓扑感知分层分类器</span><span class="lang-en">Beyond Point-wise Neural Collapse: A Topology-Aware Hierarchical Classifier for Class-Incremental Learning</span></span>
+              <span class="authors"><strong>Huiyu Yi</strong>, Zhiming Xu, Dunwei Tu, Zhicheng Wang, Baile Xu, Furao Shen.</span><br>
+              <span class="venue">ICML 2026 · First author / 独立第一作者</span>
+              <span class="paper-links">[<a href="https://arxiv.org/abs/2605.11904" target="_blank" rel="noreferrer">arXiv</a>] [<a href="https://github.com/yhyet/HC_SOINN" target="_blank" rel="noreferrer">Code</a>]</span>
+            </li>
+            <li>
+              <span class="publication-title"><span class="lang-zh">Embedding Space Allocation with Angle-Norm Joint Classifiers for Few-Shot Class-Incremental Learning</span><span class="lang-en">Embedding Space Allocation with Angle-Norm Joint Classifiers for Few-Shot Class-Incremental Learning</span></span>
+              <span class="authors">Dunwei Tu, <strong>Huiyu Yi</strong>, Tieyi Zhang, Ruotong Li, Furao Shen, Jian Zhao.</span><br>
+              <span class="venue">Neural Networks, 2025 · Second author / 第二作者</span>
+              <span class="paper-links">[<a href="https://arxiv.org/abs/2411.09250" target="_blank" rel="noreferrer">arXiv</a>] [<a href="https://doi.org/10.1016/j.neunet.2025.107608" target="_blank" rel="noreferrer">DOI</a>]</span>
+            </li>
+            <li>
+              <span class="publication-title"><span class="lang-zh">Multiple Queries with Multiple Keys：面向基于 Prompt 的持续学习的精准 Prompt 匹配范式</span><span class="lang-en">Multiple Queries with Multiple Keys: A Precise Prompt Matching Paradigm for Prompt-based Continual Learning</span></span>
+              <span class="authors">Dunwei Tu, <strong>Huiyu Yi</strong>, Yuchi Wang, Baile Xu, Jian Zhao, Furao Shen.</span><br>
+              <span class="venue">ACM MM 2025 · Second author / 第二作者</span>
+              <span class="paper-links">[<a href="https://arxiv.org/abs/2501.12635" target="_blank" rel="noreferrer">arXiv</a>] [<a href="https://github.com/DunweiTu/MQMK" target="_blank" rel="noreferrer">Code</a>]</span>
+            </li>
+            <li>
+              <span class="publication-title"><span class="lang-zh">Few-Shot Class-Incremental Learning with Class Centers and Contrastive Learning for Incremental Vehicle Recognition</span><span class="lang-en">Few-Shot Class-Incremental Learning with Class Centers and Contrastive Learning for Incremental Vehicle Recognition</span></span>
+              <span class="authors"><strong>Huiyu Yi</strong>.</span><br>
+              <span class="venue">IJCNN 2024 · First author / 独立第一作者</span>
+              <span class="paper-links">[<a href="https://doi.org/10.1109/IJCNN60899.2024.10650773" target="_blank" rel="noreferrer">DOI</a>]</span>
+            </li>
+          </ol>
+        </div>
+      </section>
+      <section id="experience">
+        <h2 class="section-title"><span class="icon">🧭</span><span class="lang-zh">教育与项目经历</span><span class="lang-en">Education & Experience</span></h2>
+        <div class="content-card">
+          <div class="timeline">
+            <div class="timeline-item">
+              <strong><span class="lang-zh">南京大学人工智能学院 · 人工智能博士研究生</span><span class="lang-en">Ph.D. in Artificial Intelligence · Nanjing University</span></strong>
+              <small>Sep. 2025 - Present</small>
+            </div>
+            <div class="timeline-item">
+              <strong><span class="lang-zh">南京大学人工智能学院 · 人工智能学士</span><span class="lang-en">B.Sc. in Artificial Intelligence · Nanjing University</span></strong>
+              <small>Sep. 2021 - Jun. 2025</small>
+            </div>
+            <div class="timeline-item">
+              <strong><span class="lang-zh">AI 钢琴家 · 多模态音乐智能项目</span><span class="lang-en">AI Pianist · Multimodal Music Intelligence Project</span></strong>
+              <small><span class="lang-zh">中国大学生计算机设计大赛一等奖；江苏省大学生计算机设计大赛特等奖。负责数据预处理、多任务学习代码、企业合作与项目答辩。</span><span class="lang-en">First Prize in the China Collegiate Computer Design Competition and Grand Prize in Jiangsu. Worked on data preprocessing, multi-task learning code, industry collaboration, and project presentation.</span></small>
+            </div>
+            <div class="timeline-item">
+              <strong><span class="lang-zh">MBTI 文本性格分类</span><span class="lang-en">MBTI Text Personality Classification</span></strong>
+              <small><span class="lang-zh">2024 春 NLP 课程优秀展示项目。使用 BERT、多任务学习以及 NCM/NCNS 分类器完成文本分类与理论分析。</span><span class="lang-en">Outstanding project in the Spring 2024 NLP course. Used BERT, multi-task learning, and NCM/NCNS classifiers for text classification and analysis.</span></small>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="internships">
+        <h2 class="section-title"><span class="icon">💼</span><span class="lang-zh">实习经历</span><span class="lang-en">Internship Experience</span></h2>
+        <div class="content-card">
+          <p class="note"><span class="lang-zh">我目前正在寻找研究院、企业或实验室的实习机会，欢迎通过邮件与我联系。</span><span class="lang-en">I am currently seeking internship opportunities at research institutes, companies, or laboratories. Please feel free to contact me by email.</span></p>
+        </div>
+      </section>
+      <footer>© 2026 Huiyu Yi / 易慧宇 · <span class="lang-zh">使用 HTML 与 CSS 构建，适合部署到 GitHub Pages</span><span class="lang-en">Built with HTML and CSS, ready for GitHub Pages</span></footer>
+    </main>
+  </div>
+  <script>
+    const buttons = document.querySelectorAll('[data-language-button]');
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const language = button.dataset.languageButton;
+        document.body.dataset.language = language;
+        buttons.forEach((item) => item.classList.toggle('active', item === button));
+        document.documentElement.lang = language === 'zh' ? 'zh-CN' : 'en';
+      });
+    });
+  </script>
+</body>
+</html>
