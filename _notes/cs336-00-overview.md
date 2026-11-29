@@ -1,7 +1,5 @@
 ---
-title_en: "00 · Course roadmap"
 title_zh: "00 · 课程导读"
-summary_en: "Course resources and a study plan for the 19 lectures."
 summary_zh: "课程资料入口，以及串起 19 讲的学习路线。"
 date: 2026-11-28
 content_lang: zh-CN

@@ -14,21 +14,11 @@
     selectedText = note.contains(range.commonAncestorContainer) ? selection.toString().trim() : '';
   }
 
-  function showStatus(en, zh) {
-    const messageEn = document.createElement('span');
-    const messageZh = document.createElement('span');
-    messageEn.className = 'lang-en';
-    messageZh.className = 'lang-zh';
-    messageEn.textContent = en;
-    messageZh.textContent = zh;
-    hint.replaceChildren(messageEn, messageZh);
-  }
-
   document.addEventListener('selectionchange', rememberSelection);
   copy.addEventListener('pointerdown', rememberSelection);
   copy.addEventListener('click', async () => {
     if (!selectedText) {
-      showStatus('Select a phrase from the note first.', '请先选中一段笔记正文。');
+      hint.textContent = '请先选中一段笔记正文。';
       return;
     }
 
@@ -44,13 +34,13 @@
     try {
       await navigator.clipboard.writeText(prompt);
       fallback.hidden = true;
-      showStatus('Prompt copied. Paste it into your coding assistant.', '已复制，可粘贴给能编辑项目的 AI。');
+      hint.textContent = '已复制，可粘贴给能编辑项目的 AI。';
     } catch {
       fallback.value = prompt;
       fallback.hidden = false;
       fallback.focus();
       fallback.select();
-      showStatus('Copy the prompt from the text box.', '请复制文本框中的指令。');
+      hint.textContent = '请复制文本框中的指令。';
     }
   });
   tools.hidden = false;

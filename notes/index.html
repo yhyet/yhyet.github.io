@@ -1,38 +1,37 @@
 ---
 layout: notes-shell
-title_en: Notes
 title_zh: 笔记
 permalink: /notes/
 ---
 {% assign entries = site.notes | where_exp: 'note', 'note.published != false' %}
 {% assign series_list = site.note_series | sort: 'order' %}
 <header class="card intro">
-  <h1><span class="lang-en">Notes</span><span class="lang-zh">笔记</span></h1>
-  <p class="summary"><span class="lang-en">Paper readings, research notes, and experiments.</span><span class="lang-zh">记录论文阅读、研究想法和实验过程。</span></p>
+  <h1>笔记</h1>
+  <p class="summary">记录论文阅读、研究想法和实验过程。</p>
 </header>
 
 <section aria-labelledby="series-heading">
-  <h2 class="section-title" id="series-heading"><span class="lang-en">Series</span><span class="lang-zh">专题合集</span></h2>
+  <h2 class="section-title" id="series-heading">专题合集</h2>
   <div class="series-grid">
     {% for series in series_list %}
       {% assign series_entries = entries | where: 'series', series.series_id | sort: 'order' %}
       <article class="card series-card">
         <h3><a href="{{ series.url | relative_url }}">{% include note-title.html item=series %}</a></h3>
         {% include note-summary.html item=series %}
-        <p class="count"><span class="lang-en">{{ series_entries.size }} {% if series_entries.size == 1 %}note{% else %}notes{% endif %}</span><span class="lang-zh">{{ series_entries.size }} 篇笔记</span></p>
+        <p class="count">{{ series_entries.size }} 篇笔记</p>
         {% if series_entries.size > 0 %}
           <ol class="series-preview">
             {% for entry in series_entries limit: 3 %}<li><a href="{{ entry.url | relative_url }}">{% include note-title.html item=entry %}</a></li>{% endfor %}
           </ol>
         {% endif %}
-        <a class="forward-link" href="{{ series.url | relative_url }}"><span class="lang-en">View series</span><span class="lang-zh">查看专题</span> <span aria-hidden="true">→</span></a>
+        <a class="forward-link" href="{{ series.url | relative_url }}">查看专题 <span aria-hidden="true">→</span></a>
       </article>
     {% endfor %}
   </div>
 </section>
 
 <section aria-labelledby="standalone-heading">
-  <h2 class="section-title" id="standalone-heading"><span class="lang-en">Standalone notes</span><span class="lang-zh">独立散记</span></h2>
+  <h2 class="section-title" id="standalone-heading">独立散记</h2>
   {% assign standalone = entries | where_exp: 'note', 'note.series == nil' | sort: 'date' | reverse %}
   <div class="card">
     {% if standalone.size > 0 %}
@@ -42,8 +41,8 @@ permalink: /notes/
       {% endfor %}
       {% assign tags = tags | uniq | sort %}
       {% if tags.size > 0 %}
-        <div class="tags filters" id="note-filters" hidden role="group" aria-label="按标签筛选 / Filter by tag">
-          <button type="button" class="chip" aria-pressed="true"><span class="lang-en">All</span><span class="lang-zh">全部</span></button>
+        <div class="tags filters" id="note-filters" hidden role="group" aria-label="按标签筛选">
+          <button type="button" class="chip" aria-pressed="true">全部</button>
           {% for tag in tags %}
             <button type="button" class="chip" data-tag="{{ tag | escape }}" aria-pressed="false">{{ tag | escape }}</button>
           {% endfor %}
@@ -54,7 +53,7 @@ permalink: /notes/
       </ul>
       {% if tags.size > 0 %}<script src="{{ '/assets/notes-filter.js' | relative_url }}"></script>{% endif %}
     {% else %}
-      <p class="empty"><span class="lang-en">No standalone notes yet.</span><span class="lang-zh">还没有发布散记。</span></p>
+      <p class="empty">还没有发布散记。</p>
     {% endif %}
   </div>
 </section>

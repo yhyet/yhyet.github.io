@@ -5,9 +5,7 @@
 ```markdown
 ---
 title_zh: "笔记标题"
-title_en: "Note title"
 summary_zh: "一句话摘要。"
-summary_en: "A short summary."
 date: 2026-11-28
 content_lang: zh-CN
 tags: ["持续学习", "论文精读"]
@@ -23,10 +21,10 @@ tags: ["持续学习", "论文精读"]
 ## 参考资料
 ```
 
-- 标题和简介可以只填一种语言。界面会在另一种语言下显示已有文本，正文可自由选择语言。目录是可选的，删除 `* 目录` 和 `{:toc}` 即可。
+- 标题和简介填中文即可。目录是可选的，删除 `* 目录` 和 `{:toc}` 即可。
 - 默认归入「独立散记」，按日期倒序显示。同一个标签下的散记可一起筛选。
 - 要加入专题，在两个 `---` 之间再加 `series: multimodal-continual-learning` 或 `series: self-improving-agents`，并用 `order: 10`、`order: 20` 等数字指定阅读顺序。
-- 要新建专题，复制 `_note_series/` 下任意一个文件，修改文件名、`series_id`、中英文标题、简介和 `order`。笔记中的 `series` 对应这个 `series_id`。
+- 要新建专题，复制 `_note_series/` 下任意一个文件，修改文件名、`series_id`、中文标题、简介和 `order`。笔记中的 `series` 对应这个 `series_id`。
 - 提交到 GitHub Pages 的发布分支后，首页、专题目录和文章页会自动生成。
 
 ## 添加问答批注

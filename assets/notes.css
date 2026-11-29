@@ -22,9 +22,6 @@ body {
 a { color: var(--link); text-decoration: none; }
 a:hover { text-decoration: underline; }
 :focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
-.lang-en { display: none; }
-body[data-language="en"] .lang-zh { display: none; }
-body[data-language="en"] .lang-en { display: inline; }
 
 .notebook { width: min(940px, calc(100% - 48px)); margin: auto; padding-bottom: 70px; }
 .notebook-header {
@@ -40,25 +37,6 @@ body[data-language="en"] .lang-en { display: inline; }
 .notebook-nav { display: flex; align-items: center; gap: 4px; font-size: 14px; }
 .notebook-nav a { padding: 4px 9px; border-radius: 999px; }
 .notebook-nav .current { background: var(--accent); color: var(--accent-strong); font-weight: 700; }
-.language-toggle {
-  display: inline-flex;
-  gap: 4px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 4px;
-  background: var(--panel);
-}
-.language-toggle button {
-  border: 0;
-  border-radius: 999px;
-  padding: 5px 11px;
-  background: transparent;
-  color: var(--muted);
-  cursor: pointer;
-  font: inherit;
-  font-size: 12px;
-}
-.language-toggle button.active { background: var(--accent); color: var(--accent-strong); font-weight: 700; }
 
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 24px 28px; box-shadow: var(--shadow); }
 .intro { padding: 28px 30px; }

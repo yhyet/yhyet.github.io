@@ -1,1 +1,1 @@
-<span class="lang-en">{{ include.item.title_en | default: include.item.title_zh | escape }}</span><span class="lang-zh">{{ include.item.title_zh | default: include.item.title_en | escape }}</span>
+{{ include.item.title_zh | default: include.item.title | escape }}
