@@ -4,6 +4,8 @@ layout: notes-shell
 {% assign series = site.note_series | where: 'series_id', page.series | first %}
 {% assign note_key = page.path | split: '/' | last | remove: '.md' %}
 {% assign annotations = site.data.note_qa[note_key] %}
+{% assign private_cs336 = false %}
+{% if page.series == 'cs336' %}{% assign private_cs336 = true %}{% endif %}
 {% if series %}
   <a class="back-link" href="{{ series.url | relative_url }}"><span aria-hidden="true">←</span> {% include note-title.html item=series %}</a>
 {% else %}
@@ -16,12 +18,32 @@ layout: notes-shell
     {% include note-summary.html item=page %}
     {% include note-tags.html item=page %}
   </header>
+  {% if private_cs336 %}
+    <div class="private-note-gate" id="private-note-gate" data-chapter="{{ note_key | escape }}" data-payload="{{ '/assets/private-cs336/' | relative_url }}{{ note_key | escape }}.json">
+      <p>本讲原文经作者许可，仅供个人学习。<a href="https://teddy-yangjiale.github.io/notes/{{ note_key | escape }}/" rel="noreferrer">查看 Teddy Yangjiale 的原文</a></p>
+      <form id="private-note-form">
+        <label for="private-note-password">访问密码</label>
+        <div class="private-note-controls">
+          <input id="private-note-password" type="password" autocomplete="current-password" required />
+          <button type="submit" class="chip" id="private-note-submit">解锁本讲</button>
+        </div>
+      </form>
+      <p id="private-note-status" role="status" class="annotation-hint"></p>
+      <noscript><p>请启用 JavaScript 后解锁正文。</p></noscript>
+    </div>
+    <button type="button" class="chip private-note-lock" id="private-note-lock" hidden>锁定笔记</button>
+  {% endif %}
+  <div{% if private_cs336 %} id="private-note-reader" hidden{% endif %}>
   <div class="annotation-tools" id="annotation-tools" data-note-path="{{ page.path | escape }}" data-qa-path="_data/note_qa/{{ note_key | escape }}.yml" hidden>
     <button type="button" class="chip" id="copy-annotation-prompt">复制批注指令</button>
     <span class="annotation-hint" id="annotation-hint" role="status">选中正文后，可复制一条给 AI 的批注指令。</span>
     <textarea id="annotation-copy-fallback" rows="6" aria-label="批注指令" readonly hidden></textarea>
   </div>
   <div class="prose" id="note-text"{% if page.content_lang %} lang="{{ page.content_lang | escape }}"{% endif %}>
+    {% if private_cs336 %}
+      <div id="private-note-body"></div>
+      <h2>学习补充</h2>
+    {% endif %}
     {{ content }}
   </div>
   {% if annotations.size > 0 %}
@@ -37,10 +59,14 @@ layout: notes-shell
         </details>
       {% endfor %}
     </section>
+  {% endif %}
+  {% if annotations.size > 0 or private_cs336 %}
     <aside class="qa-preview" id="qa-preview" role="tooltip" hidden>
       <p class="qa-preview-question"></p>
       <div class="qa-preview-answer prose"></div>
     </aside>
   {% endif %}
+  </div>
 </article>
 <script src="{{ '/assets/note-annotations.js' | relative_url }}"></script>
+{% if private_cs336 %}<script src="{{ '/assets/private-note.js' | relative_url }}"></script>{% endif %}

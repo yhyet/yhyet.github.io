@@ -1,4 +1,4 @@
-(() => {
+function enableNoteAnnotations() {
   const note = document.getElementById('note-text');
   const tools = document.getElementById('annotation-tools');
   const hint = document.getElementById('annotation-hint');
@@ -22,13 +22,21 @@
       return;
     }
 
+    const privateArticle = document.getElementById('private-note-gate');
+    const destination = privateArticle
+      ? `私有正文文件：cs336-private/正文/${privateArticle.dataset.chapter}.html`
+      : `笔记文件：${tools.dataset.notePath}`;
+    const instructions = privateArticle
+      ? '如果选中的是私有正文，请在私有文件添加批注并重新打包密文。按 cs336-private/维护说明.md 操作，勿提交明文。若选中的是学习补充，请先核对它在原 Markdown 的位置。'
+      : `请按 NOTES.md 的约定，在 ${tools.dataset.qaPath} 增加问答，并将原文标记为批注链接。`;
     const prompt = [
       '请在这个个人主页项目里添加一条笔记问答批注。',
-      `笔记文件：${tools.dataset.notePath}`,
+      destination,
       `选中的原文：${JSON.stringify(selectedText)}`,
       '问题：[填入我的问题，或使用本对话中我针对这段原文提出的问题]。',
       '答案：[填入答案，或整理本对话中与该问题对应的回答]。',
-      `请按 NOTES.md 的约定，在 ${tools.dataset.qaPath} 增加问答，并将原文标记为批注链接。如果原文有多处匹配，请先确认位置。`
+      instructions,
+      '如果原文有多处匹配，请先确认位置。'
     ].join('\n');
 
     try {
@@ -136,4 +144,10 @@
   window.addEventListener('resize', positionPreview);
   window.addEventListener('scroll', positionPreview, { passive: true });
   openLinkedAnnotation();
-})();
+}
+
+if (document.getElementById('private-note-gate')) {
+  document.addEventListener('private-note-unlocked', enableNoteAnnotations, { once: true });
+} else {
+  enableNoteAnnotations();
+}

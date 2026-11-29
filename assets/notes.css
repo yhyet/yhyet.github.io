@@ -146,6 +146,20 @@ button.chip[aria-pressed="true"] { background: var(--accent); color: var(--accen
 .qa-preview-answer > :first-child { margin-top: 5px; }
 .qa-preview-answer > :last-child { margin-bottom: 0; }
 
+.private-note-gate { margin-top: 20px; }
+.private-note-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.private-note-controls input {
+  flex: 1 1 15em;
+  min-width: 0;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+}
+.private-note-lock { margin-top: 12px; }
+#private-note-body > aside { padding: 12px 16px; background: var(--bg); border-radius: 10px; }
+#private-note-body math[display="block"] { max-width: 100%; overflow-x: auto; }
+
 @media (max-width: 640px) {
   .notebook { width: calc(100% - 28px); }
   .notebook-header { gap: 8px 12px; }
