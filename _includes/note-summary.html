@@ -1,0 +1,5 @@
+{% assign summary_en = include.item.summary_en | default: include.item.summary_zh %}
+{% assign summary_zh = include.item.summary_zh | default: include.item.summary_en %}
+{% if summary_en %}
+  <p class="summary"><span class="lang-en">{{ summary_en | escape }}</span><span class="lang-zh">{{ summary_zh | escape }}</span></p>
+{% endif %}

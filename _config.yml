@@ -1,0 +1,23 @@
+collections:
+  note_series:
+    output: true
+    permalink: /notes/series/:name/
+  notes:
+    output: true
+    permalink: /notes/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: note_series
+    values:
+      layout: note-series
+  - scope:
+      path: ""
+      type: notes
+    values:
+      layout: note
+      order: 9999
+
+exclude:
+  - NOTES.md

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ page.title_en | default: page.title_zh | default: 'Notes' | escape }} · Huiyu Yi</title>
+  <link rel="stylesheet" href="{{ '/assets/notes.css' | relative_url }}" />
+</head>
+<body data-language="en">
+  <div class="notebook">
+    <header class="notebook-header">
+      <a class="site-name" href="{{ '/' | relative_url }}"><span class="lang-en">Huiyu Yi</span><span class="lang-zh">易慧宇</span></a>
+      <nav class="notebook-nav" aria-label="站点导航 / Site navigation">
+        <a href="{{ '/' | relative_url }}"><span class="lang-en">Home</span><span class="lang-zh">主页</span></a>
+        <a class="current" href="{{ '/notes/' | relative_url }}"{% if page.url == '/notes/' %} aria-current="page"{% endif %}><span class="lang-en">Notes</span><span class="lang-zh">笔记</span></a>
+      </nav>
+      <div class="language-toggle" aria-label="语言切换 / Language switcher">
+        <button type="button" data-language-button="zh" aria-pressed="false">中文</button>
+        <button type="button" data-language-button="en" aria-pressed="true" class="active">English</button>
+      </div>
+    </header>
+    <main>
+      {{ content }}
+    </main>
+  </div>
+  <script src="{{ '/assets/language.js' | relative_url }}"></script>
+</body>
+</html>

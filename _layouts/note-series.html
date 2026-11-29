@@ -1,0 +1,21 @@
+---
+layout: notes-shell
+---
+{% assign entries = site.notes | where_exp: 'note', 'note.published != false' | where: 'series', page.series_id | sort: 'order' %}
+<a class="back-link" href="{{ '/notes/' | relative_url }}"><span aria-hidden="true">←</span> <span class="lang-en">All notes</span><span class="lang-zh">全部笔记</span></a>
+<header class="card intro">
+  <h1>{% include note-title.html item=page %}</h1>
+  {% include note-summary.html item=page %}
+</header>
+<section aria-labelledby="series-heading">
+  <h2 class="section-title" id="series-heading"><span class="lang-en">Reading order</span><span class="lang-zh">阅读目录</span></h2>
+  <div class="card">
+    {% if entries.size > 0 %}
+      <ol class="note-list ordered">
+        {% for entry in entries %}{% include note-row.html entry=entry %}{% endfor %}
+      </ol>
+    {% else %}
+      <p class="empty"><span class="lang-en">No notes in this series yet.</span><span class="lang-zh">这个专题还没有发布笔记。</span></p>
+    {% endif %}
+  </div>
+</section>

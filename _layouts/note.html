@@ -1,0 +1,49 @@
+---
+layout: notes-shell
+---
+{% assign series = site.note_series | where: 'series_id', page.series | first %}
+{% assign note_key = page.path | split: '/' | last | remove: '.md' %}
+{% assign annotations = site.data.note_qa[note_key] %}
+{% if series %}
+  <a class="back-link" href="{{ series.url | relative_url }}"><span aria-hidden="true">←</span> {% include note-title.html item=series %}</a>
+{% else %}
+  <a class="back-link" href="{{ '/notes/' | relative_url }}"><span aria-hidden="true">←</span> <span class="lang-en">All notes</span><span class="lang-zh">全部笔记</span></a>
+{% endif %}
+<article class="card reading">
+  <header>
+    <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%Y-%m-%d' }}</time>
+    <h1>{% include note-title.html item=page %}</h1>
+    {% include note-summary.html item=page %}
+    {% include note-tags.html item=page %}
+  </header>
+  <div class="annotation-tools" id="annotation-tools" data-note-path="{{ page.path | escape }}" data-qa-path="_data/note_qa/{{ note_key | escape }}.yml" hidden>
+    <button type="button" class="chip" id="copy-annotation-prompt"><span class="lang-en">Copy annotation prompt</span><span class="lang-zh">复制批注指令</span></button>
+    <span class="annotation-hint" id="annotation-hint" role="status">
+      <span class="lang-en">Select text to create an annotation prompt for your coding assistant.</span>
+      <span class="lang-zh">选中正文后，可复制一条给 AI 的批注指令。</span>
+    </span>
+    <textarea id="annotation-copy-fallback" rows="6" aria-label="批注指令 / Annotation prompt" readonly hidden></textarea>
+  </div>
+  <div class="prose" id="note-text"{% if page.content_lang %} lang="{{ page.content_lang | escape }}"{% endif %}>
+    {{ content }}
+  </div>
+  {% if annotations.size > 0 %}
+    <section class="annotation-list" aria-labelledby="annotations-heading">
+      <h2 id="annotations-heading"><span class="lang-en">Q&amp;A annotations</span><span class="lang-zh">问答批注</span></h2>
+      {% for annotation in annotations %}
+        <details id="qa-{{ annotation.id | escape }}">
+          <summary>
+            {% if annotation.example %}<span class="chip"><span class="lang-en">Example</span><span class="lang-zh">示例</span></span>{% endif %}
+            <span class="qa-question">{{ annotation.question | escape }}</span>
+          </summary>
+          <div class="qa-answer prose">{{ annotation.answer | markdownify }}</div>
+        </details>
+      {% endfor %}
+    </section>
+    <aside class="qa-preview" id="qa-preview" role="tooltip" hidden>
+      <p class="qa-preview-question"></p>
+      <div class="qa-preview-answer prose"></div>
+    </aside>
+  {% endif %}
+</article>
+<script src="{{ '/assets/note-annotations.js' | relative_url }}"></script>

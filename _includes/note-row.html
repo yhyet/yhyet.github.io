@@ -1,0 +1,7 @@
+{% assign entry = include.entry %}
+<li class="note-row" data-tags="{{ entry.tags | jsonify | escape }}">
+  <time datetime="{{ entry.date | date: '%Y-%m-%d' }}">{{ entry.date | date: '%Y-%m-%d' }}</time>
+  <h3><a href="{{ entry.url | relative_url }}">{% include note-title.html item=entry %}</a></h3>
+  {% include note-summary.html item=entry %}
+  {% include note-tags.html item=entry %}
+</li>

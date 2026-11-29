@@ -121,6 +121,11 @@
       color: var(--muted);
     }
     .nav a:hover { background: var(--accent); color: var(--link); text-decoration: none; }
+    .nav a.notes-link {
+      background: var(--accent);
+      color: var(--accent-strong);
+      font-weight: 700;
+    }
     main { min-width: 0; padding: 43px 0 70px; }
     .about-name {
       margin: 0 0 18px;
@@ -231,6 +236,7 @@
         <a href="#about"><span class="lang-zh">关于我</span><span class="lang-en">About</span></a>
         <a href="#research"><span class="lang-zh">研究兴趣</span><span class="lang-en">Research</span></a>
         <a href="#publications"><span class="lang-zh">论文成果</span><span class="lang-en">Papers</span></a>
+        <a class="notes-link" href="notes/"><span class="lang-zh">笔记</span><span class="lang-en">Notes</span> <span aria-hidden="true">↗</span></a>
         <a href="#experience"><span class="lang-zh">经历</span><span class="lang-en">Experience</span></a>
         <a href="#seeking"><span class="lang-zh">正在寻找</span><span class="lang-en">Seeking</span></a>
       </nav>
@@ -357,16 +363,6 @@
       </section>
     </main>
   </div>
-  <script>
-    const buttons = document.querySelectorAll('[data-language-button]');
-    buttons.forEach((button) => {
-      button.addEventListener('click', () => {
-        const language = button.dataset.languageButton;
-        document.body.dataset.language = language;
-        buttons.forEach((item) => item.classList.toggle('active', item === button));
-        document.documentElement.lang = language === 'zh' ? 'zh-CN' : 'en';
-      });
-    });
-  </script>
+  <script src="assets/language.js"></script>
 </body>
 </html>
