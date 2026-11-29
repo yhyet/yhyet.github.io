@@ -19,7 +19,7 @@
   }
 
   async function loadPayload() {
-    const response = await fetch(gate.dataset.payload);
+    const response = await fetch(gate.dataset.payload, {cache: 'no-store'});
     if (!response.ok) throw new Error('Payload unavailable');
     const payload = await response.json();
     if (payload.version !== 1) throw new Error('Unknown payload version');
