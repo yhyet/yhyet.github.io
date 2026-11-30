@@ -1,0 +1,52 @@
+<div class="note-modebar" id="note-modebar" hidden>
+  <div class="note-mode-switch" role="group" aria-label="笔记模式">
+    <button type="button" class="chip" id="note-read-mode" aria-pressed="true">阅读模式</button>
+    <button type="button" class="chip" id="note-edit-mode" aria-pressed="false">编辑模式</button>
+  </div>
+  <div class="note-edit-actions" id="note-edit-actions" hidden>
+    <div class="note-quick-marks" role="group" aria-label="选中文字的标记">
+      <button type="button" class="chip note-color-red" data-mark-style="red" aria-pressed="false" disabled>标红</button>
+      <button type="button" class="chip note-color-purple" data-mark-style="purple" aria-pressed="false" disabled>标紫</button>
+      <button type="button" class="chip" data-mark-style="underline" aria-pressed="false" disabled>下划线</button>
+      <button type="button" class="chip" id="note-add-comment" disabled>写批注</button>
+    </div>
+    <div class="annotation-tools" id="annotation-tools" data-note-path="{{ page.path | escape }}" data-qa-path="_data/note_qa/{{ include.note_key | escape }}.yml" hidden>
+      <button type="button" class="chip" id="copy-annotation-prompt">复制批注指令</button>
+      <span class="annotation-hint" id="annotation-hint" role="status"></span>
+      <textarea id="annotation-copy-fallback" rows="4" aria-label="批注指令" readonly hidden></textarea>
+    </div>
+    <p class="annotation-hint note-selection-status" id="note-selection-status" role="status">选中正文来标记，或点已有标记来编辑。改动保存在此浏览器。</p>
+  </div>
+</div>
+
+<dialog class="note-mark-dialog" id="note-mark-dialog" aria-labelledby="note-mark-dialog-title">
+  <header>
+    <h2 id="note-mark-dialog-title">问答批注</h2>
+    <button class="chip" id="note-mark-close" type="button" autofocus>关闭</button>
+  </header>
+  <blockquote class="note-mark-quote" id="note-mark-quote"></blockquote>
+  <div id="note-mark-view" hidden>
+    <p class="note-mark-question" id="note-mark-question" hidden></p>
+    <div id="note-mark-answer" class="note-mark-answer prose" hidden></div>
+  </div>
+  <form id="note-mark-form" hidden>
+    <fieldset>
+      <legend>标记样式</legend>
+      <div class="note-mark-options">
+        <label><input type="radio" name="color" value=""> 无颜色</label>
+        <label class="note-color-red"><input type="radio" name="color" value="red"> 红色</label>
+        <label class="note-color-purple"><input type="radio" name="color" value="purple"> 紫色</label>
+        <label><input type="checkbox" name="underline"> 下划线</label>
+      </div>
+    </fieldset>
+    <label for="note-mark-question-input">问题或标题</label>
+    <input id="note-mark-question-input" name="question" type="text" />
+    <label for="note-mark-answer-input">批注或回答</label>
+    <textarea id="note-mark-answer-input" name="answer" rows="6" placeholder="可以直接粘贴多行文字"></textarea>
+    <p class="annotation-hint note-selection-status" id="note-mark-form-status" role="status"></p>
+    <div class="note-mark-footer">
+      <button class="chip note-mark-save" type="submit">保存</button>
+      <button class="chip" id="note-mark-remove" type="button" hidden>移除标记</button>
+    </div>
+  </form>
+</dialog>

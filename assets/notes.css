@@ -94,7 +94,6 @@ button.chip[aria-pressed="true"] { background: var(--accent); color: var(--accen
   flex-wrap: wrap;
   align-items: center;
   gap: 7px 12px;
-  margin-top: 15px;
 }
 .annotation-hint { color: var(--muted); font-size: 13px; }
 .annotation-tools textarea {
@@ -107,6 +106,110 @@ button.chip[aria-pressed="true"] { background: var(--accent); color: var(--accen
   font: inherit;
   font-size: 13px;
 }
+.note-modebar {
+  position: sticky;
+  top: 8px;
+  z-index: 4;
+  margin: 14px 0 16px;
+  padding: 7px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.note-mode-switch, .note-quick-marks, .note-mark-options, .note-mark-footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.note-modebar button, .note-mark-dialog button {
+  min-height: 36px;
+  padding-inline: 11px;
+  font-size: 13px;
+}
+.note-modebar button:disabled {
+  background: var(--bg);
+  color: var(--muted);
+  border-color: var(--line);
+  cursor: default;
+}
+.note-edit-actions { display: grid; gap: 5px; margin-top: 7px; }
+.note-selection-status { margin: 0; }
+.note-color-red { color: #a63546; background: #fcebef; border-color: #efc4cc; }
+.note-color-purple { color: #6d4197; background: #f1eafa; border-color: #dac5ee; }
+.note-quick-marks button.note-color-red[aria-pressed="true"] { color: #821c2d; background: #f9d7df; border-color: #bd6272; }
+.note-quick-marks button.note-color-purple[aria-pressed="true"] { color: #53227e; background: #e9dcf6; border-color: #9364bc; }
+.personal-note-mark {
+  padding-block: 1px;
+  border-radius: 2px;
+  color: inherit;
+  background: transparent;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.personal-note-mark[data-color="red"], #note-text a.has-personal-style[data-color="red"] { color: #9e2739; background: #fcebef; }
+.personal-note-mark[data-color="purple"], #note-text a.has-personal-style[data-color="purple"] { color: #62348a; background: #f1eafa; }
+.personal-note-mark.is-underlined {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: .2em;
+}
+.personal-note-mark.has-comment[data-color=""]:not(.is-underlined) {
+  text-decoration: underline dotted var(--link);
+  text-underline-offset: .2em;
+}
+.personal-note-mark.is-interactive { cursor: pointer; }
+.personal-note-mark.is-interactive:hover { outline: 1px solid #afc6da; }
+.note-mark-dialog {
+  width: min(600px, calc(100% - 24px));
+  max-height: min(88vh, 720px);
+  max-height: min(88dvh, 720px);
+  padding: 19px;
+  overflow: auto;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+.note-mark-dialog::backdrop { background: rgba(27, 39, 54, .38); }
+.note-mark-dialog header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.note-mark-dialog h2 { font-size: 22px; }
+.note-mark-quote {
+  margin: 12px 0;
+  padding: 6px 12px;
+  max-height: 7em;
+  overflow: auto;
+  border-left: 2px solid #cce1f3;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 14px;
+  white-space: pre-wrap;
+}
+.note-mark-question { margin-bottom: 8px; color: var(--accent-strong); font-weight: 700; }
+.note-mark-answer { overflow-wrap: anywhere; }
+.note-mark-plain { white-space: pre-wrap; }
+#note-mark-form { display: grid; gap: 8px; }
+#note-mark-form fieldset { margin: 0 0 4px; padding: 6px 9px 9px; border: 1px solid var(--line); border-radius: 8px; }
+.note-mark-options label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 7px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+#note-mark-form input[type="text"], #note-mark-form textarea {
+  width: 100%;
+  padding: 7px 10px;
+  background: var(--panel);
+  border: 1px solid #cbd5dd;
+  border-radius: 8px;
+  color: var(--text);
+  font: inherit;
+}
+#note-mark-form textarea { resize: vertical; }
+.note-mark-save { color: #fff; background: #216c9e; border-color: #216c9e; font-weight: 700; }
 #note-text a[href^="#qa-"] {
   color: inherit;
   text-decoration: underline;
@@ -117,6 +220,7 @@ button.chip[aria-pressed="true"] { background: var(--accent); color: var(--accen
 #note-text a[href^="#qa-"]:hover, #note-text a[href^="#qa-"]:focus-visible {
   background: var(--accent);
 }
+#note-text a.has-personal-style:not(.is-underlined) { text-decoration: none; }
 .annotation-list { padding-top: 19px; border-top: 1px solid var(--line); }
 .annotation-list h2 { margin-bottom: 12px; font-size: 22px; }
 .annotation-list details {
@@ -166,4 +270,6 @@ button.chip[aria-pressed="true"] { background: var(--accent); color: var(--accen
   .series-grid { grid-template-columns: 1fr; }
   .card { padding: 20px; }
   .section-title { font-size: 22px; }
+  .note-modebar { top: 4px; }
+  .note-modebar button, .note-mark-dialog button { min-height: 40px; }
 }

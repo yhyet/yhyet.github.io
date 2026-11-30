@@ -34,11 +34,7 @@ layout: notes-shell
     <button type="button" class="chip private-note-lock" id="private-note-lock" hidden>锁定笔记</button>
   {% endif %}
   <div{% if private_cs336 %} id="private-note-reader" hidden{% endif %}>
-  <div class="annotation-tools" id="annotation-tools" data-note-path="{{ page.path | escape }}" data-qa-path="_data/note_qa/{{ note_key | escape }}.yml" hidden>
-    <button type="button" class="chip" id="copy-annotation-prompt">复制批注指令</button>
-    <span class="annotation-hint" id="annotation-hint" role="status">选中正文后，可复制一条给 AI 的批注指令。</span>
-    <textarea id="annotation-copy-fallback" rows="6" aria-label="批注指令" readonly hidden></textarea>
-  </div>
+  {% include note-mark-controls.html note_key=note_key %}
   <div class="prose" id="note-text"{% if page.content_lang %} lang="{{ page.content_lang | escape }}"{% endif %}>
     {% if private_cs336 %}
       <div id="private-note-body"></div>
@@ -69,4 +65,5 @@ layout: notes-shell
   </div>
 </article>
 <script src="{{ '/assets/note-annotations.js' | relative_url }}"></script>
+<script type="module" src="{{ '/assets/note-mark-editor.js' | relative_url }}"></script>
 {% if private_cs336 %}<script src="{{ '/assets/private-note.js' | relative_url }}"></script>{% endif %}
